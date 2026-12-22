@@ -1,0 +1,13 @@
+# Changelog
+
+## 1.0.0 - 2026-12-22
+
+### Features
+- **Surf Card** (`custom:surf-card`): the swell, the wind and the tide **hour by hour** at your spots, with a mark out of ten for each hour and the **best slot** of the day.
+- **Days** with their swell and mark, a word of advice, the swell, the wind (offshore, onshore, cross-shore) and the water with its wetsuit.
+- **Your spots**, foldable and ranked; a tap shows one.
+- **Too big** over your own limit, and **flat** under 30 cm.
+- **Illustrated header**: a wave as big as the swell and its surfer; night with a dark theme.
+- **Auto-discovery** of the Beach Weather beaches; every reading settable by hand.
+- **Surf Mini Card** (`custom:surf-mini-card`): the marks of your spots and the best slot, with a zoom to the full card.
+- Visual editor for both cards, light and dark themes, 22 languages.
