@@ -12,7 +12,13 @@
 
 <p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-surf-card/main/images/icon.svg" alt="Surf Card" width="120"></p>
 
+<p align="center">
+  <a href="https://github.com/LuckyTriple7/ha-beach-weather"><img src="https://raw.githubusercontent.com/juju35/ha-surf-card/main/images/beach_weather.png" alt="Beach Weather" height="48"></a>
+</p>
+
 **When to go in the water.** The swell, the wind and the tide hour by hour at your spots, with a mark for each hour and the best slot of the day, under a wave as big as the swell.
+
+[![Open your Home Assistant instance and open a repository inside the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-surf-card&category=plugin)
 
 | Card | Type | What it shows |
 |---|---|---|
@@ -44,7 +50,7 @@ The card needs the swell in the hours to come. This integration gives everything
 
 | | Integration | What the cards show |
 |:---:|---|---|
-| | [Beach Weather](https://github.com/LuckyTriple7/ha-beach-weather) | The swell, its period and direction for the next 48 hours, the wind, the water; one device per beach |
+| <img src="https://raw.githubusercontent.com/juju35/ha-surf-card/main/images/beach_weather.png" alt="Beach Weather" width="16"> | [Beach Weather](https://github.com/LuckyTriple7/ha-beach-weather) | The swell, its period and direction for the next 48 hours, the wind, the water; one device per beach |
 | | [Any sensor](https://www.home-assistant.io/integrations/template/) (by hand) | The present readings; the hours to come when the sensor has a `forecast` attribute (see [Your own sensors](#your-own-sensors)) |
 | | [Any weather entity](https://www.home-assistant.io/integrations/#weather) (by hand) | The hourly wind |
 
@@ -124,7 +130,7 @@ facing: 270
 | `area` | string |  | Only the beaches of this area |
 | `facing` | number |  | Where the beach looks, out to sea, in degrees: 0 north, 90 east, 180 south, 270 west; for every spot that has none of its own |
 | `max_height` | number | `3` | *Too big* over this swell (m) |
-| `spots` | list | found | The spots, in this order (YAML only, see below) |
+| `spots` | list | found | The spots, in this order (see below) — **YAML only** |
 | `tide_high` | string |  | A timestamp sensor: a high water, the next or the last |
 | `tide_low` | string |  | A low water, when there is no high one |
 | `title` | string | the spot's name | Card title |
@@ -161,6 +167,27 @@ forecast:
     value: 1.6
   - time: "2026-12-22T14:00"
     value: 1.7
+```
+
+### A notification
+
+The card's mark is not an entity. For a message on the phone, use the integration's own readings: here Beach Weather's surf score, in daylight:
+
+```yaml
+automation:
+  - alias: Good surf
+    triggers:
+      - trigger: numeric_state
+        entity_id: sensor.la_torche_surf_score
+        above: 70
+    conditions:
+      - condition: sun
+        after: sunrise
+        before: sunset
+    actions:
+      - action: notify.notify
+        data:
+          message: "La Torche: the surf score is {{ states('sensor.la_torche_surf_score') }}"
 ```
 
 ## Screenshots
