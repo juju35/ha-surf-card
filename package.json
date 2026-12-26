@@ -1,6 +1,6 @@
 {
   "name": "ha-surf-card",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Illustrated Lovelace card for surfers in Home Assistant: swell, wind and tide hour by hour at your spots, with a mark and the best slot of the day.",
   "repository": {
     "type": "git",
