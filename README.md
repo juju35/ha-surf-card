@@ -142,7 +142,7 @@ facing: 270
 | `navigation_path` | string | | A tap on the header opens this dashboard path |
 | `illustration` | boolean | `true` | The illustrated header (`false`: the classic header) |
 | `illustration_theme` | string | `auto` | `auto` (follows the Home Assistant theme: night with a dark theme, day with a light theme), `day` or `night` |
-| `animations` | boolean | `true` | The header's animations |
+| `animations` | boolean | `true` | The header's animations. `false` stops everything that moves in this card, its transitions too |
 | `zoom` | boolean | `true` | Mini card: the zoom button |
 | `language` | string | Home Assistant's | Advanced: one of the [languages](#translations) |
 
